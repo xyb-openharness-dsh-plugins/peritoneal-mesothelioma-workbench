@@ -1,0 +1,19 @@
+{
+  "packageName": "@xyb-community/peritoneal-mesothelioma-workbench",
+  "title": "小腹宝 PeriPal · 腹膜间皮瘤工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/peritoneal-mesothelioma-workbench",
+  "description": "面向腹膜间皮瘤（Peritoneal Mesothelioma · 小腹宝 PeriPal · NCCN #41）患者与照护者的本机优先工作台：上皮样/双相型/肉瘤样病理与 BAP1 状态、PCI 13 分区评分与 CC-0/1/2/3 细胞减灭完整度、CRS+HIPEC 腹腔热灌注化疗记录、CA125/SMRP/腹围/体重 4 组 8 项指标与一图秀、腹水引流与私密三出口隔离",
+  "slug": "peritoneal-mesothelioma-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "腹膜间皮瘤患者本人与授权家属照护者；覆盖 CRS+HIPEC 围术期、系统性培美曲塞/铂类/双免治疗及腹水营养随访全程",
+  "scenario": "患者整理 CA125 与 SMRP 肿瘤标志物、腹围与体重变化、白蛋白与 eGFR、PCI 与 CC 评分、CRS+HIPEC 手术与灌注参数、腹水引流及复诊问题清单",
+  "coreFlow": [
+    "选择本地资料目录并登记肿瘤标志物、肾功白蛋白、腹围体重、影像与手术病理记录",
+    "核对指标与医生确认分期（PCI/CC 评分），形成多指标归一化一图秀",
+    "录入并回顾 CRS+HIPEC、全身化疗/免疫治疗及腹水引流等治疗事件",
+    "检索腹膜间皮瘤临床试验（三要素+评分方块，排除健康人群/预防性疫苗）",
+    "准备复诊问题清单并严格隔离私密感受记录"
+  ],
+  "completion": "完整 9 大一级菜单与 26 条叶子路由、4 组 8 项 194px 3D 翻转指标卡、病情一图秀、创建治疗按钮与 SQLite 持久化、临床三要素与评分方块，通过全部门禁、浏览器探针与 DSH Desktop 装机验证"
+}
