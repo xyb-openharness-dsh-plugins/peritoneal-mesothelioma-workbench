@@ -1,3 +1,5 @@
 - insert:
-    - id: peritoneal-mesothelioma-workbench-main
+    - id: peritoneal-main
       name: "@xyb-community/peritoneal-mesothelioma-workbench"
+      config:
+        root: !!js dshHomePath('peritoneal')

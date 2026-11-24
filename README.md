@@ -1,8 +1,39 @@
 # 小腹宝 PeriPal · 腹膜间皮瘤工作台
 
-面向腹膜间皮瘤（Peritoneal Mesothelioma · 小腹宝 PeriPal · NCCN #41）患者与照护者的本机优先工作台：上皮样/双相型/肉瘤样病理与 BAP1 状态、PCI 13 分区评分与 CC-0/1/2/3 细胞减灭完整度、CRS+HIPEC 腹腔热灌注化疗记录、CA125/SMRP/腹围/体重 4 组 8 项指标与一图秀、腹水引流与私密三出口隔离
+面向腹膜间皮瘤（Peritoneal Mesothelioma · 小腹宝 PeriPal · NCCN #41）患者与照护者的本机优先工作台：上皮样/双相型/肉瘤样病理与 BAP1 状态、PCI 13 分区评分与 CC-0/1/2/3 细胞减灭完整度、CRS+HIPEC 腹腔热灌注化疗记录、CA125/SMRP/腹围/体重 4 组 8 项指标与一图秀、腹水引流与私密三出口隔离。
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+## 疾病概要
+
+### 1. 定义
+
+腹膜间皮瘤（Peritoneal Mesothelioma · ICD-10: C45.1 · NCCN #41）是原发于腹膜壁层与脏层间皮细胞的罕见恶性肿瘤，组织学主要分为上皮样型（Epithelioid）、双相型（Biphasic）和肉瘤样型（Sarcomatoid），常结合 BAP1/MTAP 状态、Sugarbaker 13 分区腹膜癌指数（PCI 0–39）及细胞减灭完整度（CC-0/1/2/3）进行临床记录。
+
+### 2. 医学资料规范和指南情况
+
+本工作台对照 NCCN #41 腹膜间皮瘤指南官方入口、PSOGI/EURACAN 弥漫性恶性腹膜间皮瘤共识、CTCAE v5.0 客观阈值标准及 ClinicalTrials.gov API v2 公开登记快照整理字段结构（当前 0 患者访谈 · 0 临床审核），仅客观回顾，不做诊断、不分期推算、不推荐用药，解读归医生。
+
+### 3. 目前治疗全景概要
+
+覆盖可切除患者的 CRS+HIPEC（记录灌注温度、时长与药物）、不可切除或术后患者的培美曲塞联合顺铂/卡铂与双免方案、腹水穿刺引流及营养白蛋白支持；所有治疗事件真实落库本机 SQLite 并映射至一图秀泳道。
+
+### 4. 发展趋势
+
+截至 2026-11-24 从 ClinicalTrials.gov API v2 实采去重共 91 项腹膜间皮瘤相关研究（含免疫联合、间皮素靶向/CAR-T 及 CRS+HIPEC/PIPAC 探索）；登记状态一律标为「未核实」，并硬性排除健康人群与预防性疫苗试验。
+
+## 界面实渲截图（v0.1 · 1280×860 @2x）
+
+| 场景 | 截图 |
+| --- | --- |
+| 1. 档案 A 看板（陈志远 · 待行 CRS+HIPEC） | ![档案 A 看板](docs/shots/v0.1/01-dashboard-profile-a.png) |
+| 2. 档案 B 病情一图秀（林素梅 · 曲线 + 泳道 + 离散节点） | ![病情一图秀](docs/shots/v0.1/02-onechart-profile-b.png) |
+| 3. 检查与指标 4 组 8 项 194px 3D 翻转卡 | ![3D 翻转指标卡](docs/shots/v0.1/03-metrics-flip-cards.png) |
+| 4. 治疗历程 CRS+HIPEC 手术与 CC 评分 | ![CRS+HIPEC 手术](docs/shots/v0.1/04-treatment-crs-hipec.png) |
+| 5. 记录新治疗事件弹窗（SQLite 持久化） | ![治疗事件录入弹窗](docs/shots/v0.1/05-treatment-dialog.png) |
+| 6. 腹水穿刺与引流专护日志 | ![腹水引流日志](docs/shots/v0.1/06-care-ascites.png) |
+| 7. 临床试验三要素与 35 号评分方块 | ![临床试验匹配](docs/shots/v0.1/07-trials-match.png) |
+| 8. 私密记录强隔离区 | ![私密记录区](docs/shots/v0.1/08-visits-private.png) |
+| 9. 疾病概要整页视图（36 号规范） | ![疾病概要](docs/shots/v0.1/09-disease-primer.png) |
+| 10. 390px 窄屏响应式 0 横向溢出 | ![390px 窄屏](docs/shots/v0.1/10-mobile-390px.png) |
 
 ## 开发顺序
 

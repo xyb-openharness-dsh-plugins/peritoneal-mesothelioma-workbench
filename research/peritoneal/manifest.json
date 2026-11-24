@@ -1,0 +1,55 @@
+{
+  "topic": "peritoneal mesothelioma",
+  "year": "2026",
+  "snapshotDate": "2026-11-24",
+  "retrievedAt": "2026-11-24T03:58:05.586Z",
+  "source": "ClinicalTrials.gov API v2",
+  "tool": "scripts/fetch-peritoneal-trials-2026.mjs",
+  "queries": [
+    {
+      "key": "peritoneal_mesothelioma",
+      "cond": "peritoneal mesothelioma",
+      "term": null,
+      "note": "英文标准病种名（腹膜间皮瘤）"
+    },
+    {
+      "key": "malignant_peritoneal_mesothelioma",
+      "cond": "malignant peritoneal mesothelioma",
+      "term": null,
+      "note": "恶性腹膜间皮瘤（MPM）"
+    },
+    {
+      "key": "diffuse_malignant_peritoneal_mesothelioma",
+      "cond": "diffuse malignant peritoneal mesothelioma",
+      "term": null,
+      "note": "弥漫性恶性腹膜间皮瘤（DMPM）"
+    },
+    {
+      "key": "mesothelioma_peritoneal_term",
+      "cond": "mesothelioma",
+      "term": "peritoneal",
+      "note": "间皮瘤适应症联合腹膜（peritoneal）限定词"
+    }
+  ],
+  "recordCount": 91,
+  "dbCount": 91,
+  "sourceStatusRows": 4,
+  "relevantCount": 67,
+  "recruitingCount": 18,
+  "interventionalCount": 74,
+  "chinaSiteCount": 6,
+  "honesty": {
+    "sourceApi": "https://clinicaltrials.gov/api/v2/studies",
+    "offlineCorpora": "当前快照直接采自 ClinicalTrials.gov API v2 公开登记接口；ChiCTR/CDE 离线语料未覆盖腹膜间皮瘤，如需国内中心补充需现场联网核验官方登记库",
+    "statusWording": "登记状态 ≠ 有效 ≠ 安全 ≠ 可入组；快照随时间过期，实际入组资格以研究中心与主诊医生核实为准",
+    "mergeRule": "按 NCT 登记号唯一去重合并，保留命中过的查询词来源（mergedSources）"
+  },
+  "files": {
+    "trials.jsonl": {
+      "sha256": "2536f1b2c77992c5a48dd8f7d54d5168e106f5b0660e751c5bf850b758431563"
+    },
+    "trials.sqlite": {
+      "sha256": "4fefffff9b60c8c13558edaa4bc1d255714d3bd71f6ac996db47f73a26ffeda0"
+    }
+  }
+}
