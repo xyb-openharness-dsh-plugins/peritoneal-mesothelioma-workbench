@@ -623,8 +623,17 @@
         return '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="4.2" fill="' + esc(def.color) + '" stroke="#fff" stroke-width="1.5"><title>' +
           esc(def.shortTitle + ' · ' + c.date + ' · ' + c.val + ' ' + def.unit) + '</title></circle>'
       }).join('')
-      return path + dots
+      var lastC = coords[coords.length - 1]
+      var endLbl = lastC ? '<text x="' + (lastC.x + 7).toFixed(1) + '" y="' + (lastC.y + 3.5).toFixed(1) + '" font-size="10.5" font-weight="600" fill="' + esc(def.color) + '">' + esc(fmtNum(lastC.val, def.decimals)) + '</text>' : ''
+      return path + dots + endLbl
     }).join('')
+    var legendHtml = '<div class="chart-legend">' + state.sel.map(function (key) {
+      var m = defs.find(function (d) { return d.key === key }); if (!m) return ''
+      var pts = metricPoints(prof, key); if (!pts.length) return ''
+      var vs = pts.map(function (p) { return Number(p.value) })
+      var last = pts[pts.length - 1]
+      return '<span><i style="background:' + esc(m.color) + '"></i><b>' + esc(m.shortTitle) + ' ' + esc(fmtNum(last.value, m.decimals)) + ' ' + esc(m.unit) + '</b><em>全期 ' + esc(fmtNum(Math.min.apply(null, vs), m.decimals)) + '–' + esc(fmtNum(Math.max.apply(null, vs), m.decimals)) + '（' + pts.length + '点）</em></span>'
+    }).join('') + '</div>'
 
     return renderSubnav('timeline') +
       '<div class="timeline-shell">' +
@@ -644,6 +653,7 @@
       '<div class="card-head"><div><span class="eyebrow">多指标归一化趋势</span><h3>腹膜间皮瘤病情一图秀</h3>' +
       '<p>时间轴 ' + esc(minD) + ' 至 ' + esc(maxD) + '；各指标独立 0–100% 归一化叠放，仅观察趋势形态。</p></div>' +
       '<div class="zoom"><button type="button" data-action="zoom-out">-</button><span>' + state.zoom + '%</span><button type="button" data-action="zoom-in">+</button></div></div>' +
+      legendHtml +
       '<div class="chart-wrap" style="overflow-x:auto"><svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + state.zoom + '%;min-width:620px;height:auto;display:block">' +
       '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#cbd5e1" stroke-width="1"/>' +
       '<text x="' + padL + '" y="' + (H - 12) + '" fill="#64748b" font-size="10.5">' + esc(minD) + '</text>' +
